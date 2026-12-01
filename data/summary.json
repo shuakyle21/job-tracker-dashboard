@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-11-15T18:54:39.438Z",
-  "total": 320,
-  "sent": 320,
+  "generatedAt": "2026-12-01T02:19:37.505Z",
+  "total": 325,
+  "sent": 325,
   "unsent": 0,
   "replied": 138,
-  "noReply": 182,
-  "open": 68,
-  "replyRate": 0.43125,
-  "interviewRate": 0.046875,
-  "ghostRate": 0.56875,
-  "rejected": 93,
-  "rejectionRate": 0.290625,
+  "noReply": 187,
+  "open": 72,
+  "replyRate": 0.4246153846153846,
+  "interviewRate": 0.046153846153846156,
+  "ghostRate": 0.5753846153846154,
+  "rejected": 94,
+  "rejectionRate": 0.28923076923076924,
   "reached": [
-    320,
+    325,
     94,
     34,
     15,
     0
   ],
   "atStage": [
-    226,
+    231,
     60,
     19,
     15,
@@ -33,11 +33,11 @@
       },
       {
         "status": "Rejected",
-        "count": 49
+        "count": 50
       },
       {
         "status": "Applied",
-        "count": 28
+        "count": 32
       },
       {
         "status": "Closed / Expired",
@@ -87,7 +87,11 @@
       },
       {
         "status": "Interviewed",
-        "count": 4
+        "count": 3
+      },
+      {
+        "status": "Applied",
+        "count": 1
       },
       {
         "status": "No Response",
@@ -97,7 +101,7 @@
     []
   ],
   "rejectedAt": [
-    49,
+    50,
     29,
     5,
     10,
@@ -111,11 +115,11 @@
     },
     {
       "status": "Rejected",
-      "count": 83
+      "count": 84
     },
     {
       "status": "Applied",
-      "count": 28
+      "count": 33
     },
     {
       "status": "Assessment",
@@ -143,37 +147,37 @@
     },
     {
       "status": "Interviewed",
-      "count": 4
+      "count": 3
     }
   ],
   "channels": [
     {
       "name": "Direct / Careers",
-      "sent": 147,
-      "replied": 71,
+      "sent": 148,
+      "replied": 70,
       "unsent": 0,
-      "rate": 0.48299319727891155
+      "rate": 0.47297297297297297
     },
     {
       "name": "Jobstreet",
-      "sent": 76,
+      "sent": 77,
       "replied": 24,
       "unsent": 0,
-      "rate": 0.3157894736842105
+      "rate": 0.3116883116883117
     },
     {
       "name": "LinkedIn",
-      "sent": 51,
+      "sent": 52,
       "replied": 26,
       "unsent": 0,
-      "rate": 0.5098039215686274
+      "rate": 0.5
     },
     {
       "name": "Indeed",
-      "sent": 15,
-      "replied": 6,
+      "sent": 17,
+      "replied": 7,
       "unsent": 0,
-      "rate": 0.4
+      "rate": 0.4117647058823529
     },
     {
       "name": "Direct Email",
@@ -226,6 +230,10 @@
     }
   ],
   "monthly": [
+    {
+      "month": "2011-11",
+      "count": 1
+    },
     {
       "month": "2025-06",
       "count": 11
@@ -280,13 +288,13 @@
     },
     {
       "month": "2026-11",
-      "count": 30
+      "count": 34
     }
   ],
   "workSetup": [
     {
       "label": "Remote",
-      "count": 316
+      "count": 321
     },
     {
       "label": "Onsite",
@@ -296,33 +304,33 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 9
+      "count": 1
     },
     {
       "label": "8–14d",
-      "count": 16
+      "count": 2
     },
     {
       "label": "15–30d",
-      "count": 6
+      "count": 25
     },
     {
       "label": "31–60d",
-      "count": 12
+      "count": 14
     },
     {
       "label": "60d+",
-      "count": 25
+      "count": 30
     }
   ],
   "followUps": {
-    "overdue": 0,
+    "overdue": 29,
     "dueToday": 0,
-    "dueWeek": 29
+    "dueWeek": 0
   },
   "quality": {
-    "resume": 249,
+    "resume": 254,
     "cover": 8,
-    "tailored": 86
+    "tailored": 91
   }
 }
