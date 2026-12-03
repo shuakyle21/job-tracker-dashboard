@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:46:43.597Z",
+  "generatedAt": "2026-12-03T07:34:51.973Z",
   "total": 325,
   "sent": 325,
   "unsent": 0,
@@ -308,15 +308,15 @@
     },
     {
       "label": "8–14d",
-      "count": 2
+      "count": 0
     },
     {
       "label": "15–30d",
-      "count": 25
+      "count": 26
     },
     {
       "label": "31–60d",
-      "count": 14
+      "count": 15
     },
     {
       "label": "60d+",
