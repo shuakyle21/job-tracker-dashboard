@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-07T09:44:28.408Z",
-  "total": 328,
-  "sent": 328,
+  "generatedAt": "2026-12-07T11:05:09.692Z",
+  "total": 332,
+  "sent": 332,
   "unsent": 0,
-  "replied": 140,
-  "noReply": 188,
-  "open": 65,
-  "replyRate": 0.4268292682926829,
-  "interviewRate": 0.04573170731707317,
-  "ghostRate": 0.573170731707317,
-  "rejected": 97,
-  "rejectionRate": 0.29573170731707316,
+  "replied": 142,
+  "noReply": 190,
+  "open": 68,
+  "replyRate": 0.42771084337349397,
+  "interviewRate": 0.04819277108433735,
+  "ghostRate": 0.572289156626506,
+  "rejected": 98,
+  "rejectionRate": 0.29518072289156627,
   "reached": [
-    328,
-    94,
-    34,
-    15,
+    332,
+    95,
+    35,
+    16,
     0
   ],
   "atStage": [
-    234,
+    237,
     60,
     19,
-    15,
+    16,
     0
   ],
   "dropComposition": [
@@ -33,11 +33,11 @@
       },
       {
         "status": "Rejected",
-        "count": 52
+        "count": 53
       },
       {
         "status": "Applied",
-        "count": 26
+        "count": 28
       },
       {
         "status": "Closed / Expired",
@@ -87,7 +87,7 @@
       },
       {
         "status": "Interviewed",
-        "count": 3
+        "count": 4
       },
       {
         "status": "Applied",
@@ -101,7 +101,7 @@
     []
   ],
   "rejectedAt": [
-    52,
+    53,
     29,
     6,
     10,
@@ -115,11 +115,11 @@
     },
     {
       "status": "Rejected",
-      "count": 87
+      "count": 88
     },
     {
       "status": "Applied",
-      "count": 27
+      "count": 29
     },
     {
       "status": "Closed / Expired",
@@ -147,23 +147,23 @@
     },
     {
       "status": "Interviewed",
-      "count": 3
+      "count": 4
     }
   ],
   "channels": [
     {
       "name": "Direct / Careers",
-      "sent": 149,
-      "replied": 71,
+      "sent": 152,
+      "replied": 73,
       "unsent": 0,
-      "rate": 0.47651006711409394
+      "rate": 0.48026315789473684
     },
     {
       "name": "Jobstreet",
-      "sent": 77,
+      "sent": 78,
       "replied": 24,
       "unsent": 0,
-      "rate": 0.3116883116883117
+      "rate": 0.3076923076923077
     },
     {
       "name": "LinkedIn",
@@ -295,17 +295,17 @@
     },
     {
       "month": "2026-11",
-      "count": 36
+      "count": 39
     },
     {
       "month": "2026-12",
-      "count": 1
+      "count": 2
     }
   ],
   "workSetup": [
     {
       "label": "Remote",
-      "count": 324
+      "count": 328
     },
     {
       "label": "Onsite",
@@ -315,11 +315,11 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 0
+      "count": 1
     },
     {
       "label": "8–14d",
-      "count": 2
+      "count": 4
     },
     {
       "label": "15–30d",
