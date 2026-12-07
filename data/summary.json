@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-07T09:33:15.789Z",
-  "total": 326,
-  "sent": 326,
+  "generatedAt": "2026-12-07T09:36:16.991Z",
+  "total": 328,
+  "sent": 328,
   "unsent": 0,
-  "replied": 139,
-  "noReply": 187,
-  "open": 72,
-  "replyRate": 0.4263803680981595,
-  "interviewRate": 0.046012269938650305,
-  "ghostRate": 0.5736196319018405,
-  "rejected": 95,
-  "rejectionRate": 0.29141104294478526,
+  "replied": 140,
+  "noReply": 188,
+  "open": 65,
+  "replyRate": 0.4268292682926829,
+  "interviewRate": 0.04573170731707317,
+  "ghostRate": 0.573170731707317,
+  "rejected": 97,
+  "rejectionRate": 0.29573170731707316,
   "reached": [
-    326,
+    328,
     94,
     34,
     15,
     0
   ],
   "atStage": [
-    232,
+    234,
     60,
     19,
     15,
@@ -29,19 +29,19 @@
     [
       {
         "status": "No Response",
-        "count": 145
+        "count": 144
       },
       {
         "status": "Rejected",
-        "count": 51
+        "count": 52
       },
       {
         "status": "Applied",
-        "count": 32
+        "count": 26
       },
       {
         "status": "Closed / Expired",
-        "count": 4
+        "count": 12
       }
     ],
     [
@@ -73,11 +73,11 @@
     [
       {
         "status": "Assessment",
-        "count": 14
+        "count": 13
       },
       {
         "status": "Rejected",
-        "count": 5
+        "count": 6
       }
     ],
     [
@@ -101,9 +101,9 @@
     []
   ],
   "rejectedAt": [
-    51,
+    52,
     29,
-    5,
+    6,
     10,
     0
   ],
@@ -111,19 +111,23 @@
   "byStatus": [
     {
       "status": "No Response",
-      "count": 148
+      "count": 147
     },
     {
       "status": "Rejected",
-      "count": 85
+      "count": 87
     },
     {
       "status": "Applied",
-      "count": 33
+      "count": 27
+    },
+    {
+      "status": "Closed / Expired",
+      "count": 14
     },
     {
       "status": "Assessment",
-      "count": 14
+      "count": 13
     },
     {
       "status": "In Review",
@@ -136,10 +140,6 @@
     {
       "status": "Rejected after interview",
       "count": 10
-    },
-    {
-      "status": "Closed / Expired",
-      "count": 6
     },
     {
       "status": "Talent Pool",
@@ -181,10 +181,10 @@
     },
     {
       "name": "Direct Email",
-      "sent": 15,
+      "sent": 16,
       "replied": 5,
       "unsent": 0,
-      "rate": 0.3333333333333333
+      "rate": 0.3125
     },
     {
       "name": "Kalibrr",
@@ -223,6 +223,13 @@
     },
     {
       "name": "DICT Digital Workforce Hub",
+      "sent": 1,
+      "replied": 1,
+      "unsent": 0,
+      "rate": 1
+    },
+    {
+      "name": "(blank)",
       "sent": 1,
       "replied": 1,
       "unsent": 0,
@@ -288,7 +295,7 @@
     },
     {
       "month": "2026-11",
-      "count": 34
+      "count": 36
     },
     {
       "month": "2026-12",
@@ -298,7 +305,7 @@
   "workSetup": [
     {
       "label": "Remote",
-      "count": 322
+      "count": 324
     },
     {
       "label": "Onsite",
@@ -312,15 +319,15 @@
     },
     {
       "label": "8–14d",
-      "count": 1
+      "count": 2
     },
     {
       "label": "15–30d",
-      "count": 14
+      "count": 11
     },
     {
       "label": "31–60d",
-      "count": 27
+      "count": 22
     },
     {
       "label": "60d+",
@@ -333,8 +340,8 @@
     "dueWeek": 0
   },
   "quality": {
-    "resume": 255,
+    "resume": 256,
     "cover": 8,
-    "tailored": 92
+    "tailored": 93
   }
 }
