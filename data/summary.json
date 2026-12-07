@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-07T11:05:09.692Z",
-  "total": 332,
-  "sent": 332,
+  "generatedAt": "2026-12-07T11:06:25.540Z",
+  "total": 330,
+  "sent": 330,
   "unsent": 0,
-  "replied": 142,
-  "noReply": 190,
-  "open": 68,
-  "replyRate": 0.42771084337349397,
-  "interviewRate": 0.04819277108433735,
-  "ghostRate": 0.572289156626506,
+  "replied": 141,
+  "noReply": 189,
+  "open": 66,
+  "replyRate": 0.42727272727272725,
+  "interviewRate": 0.045454545454545456,
+  "ghostRate": 0.5727272727272728,
   "rejected": 98,
-  "rejectionRate": 0.29518072289156627,
+  "rejectionRate": 0.296969696969697,
   "reached": [
-    332,
-    95,
-    35,
-    16,
+    330,
+    94,
+    34,
+    15,
     0
   ],
   "atStage": [
-    237,
+    236,
     60,
     19,
-    16,
+    15,
     0
   ],
   "dropComposition": [
@@ -37,7 +37,7 @@
       },
       {
         "status": "Applied",
-        "count": 28
+        "count": 27
       },
       {
         "status": "Closed / Expired",
@@ -87,7 +87,7 @@
       },
       {
         "status": "Interviewed",
-        "count": 4
+        "count": 3
       },
       {
         "status": "Applied",
@@ -119,7 +119,7 @@
     },
     {
       "status": "Applied",
-      "count": 29
+      "count": 28
     },
     {
       "status": "Closed / Expired",
@@ -147,23 +147,23 @@
     },
     {
       "status": "Interviewed",
-      "count": 4
+      "count": 3
     }
   ],
   "channels": [
     {
       "name": "Direct / Careers",
-      "sent": 152,
-      "replied": 73,
+      "sent": 151,
+      "replied": 72,
       "unsent": 0,
-      "rate": 0.48026315789473684
+      "rate": 0.4768211920529801
     },
     {
       "name": "Jobstreet",
-      "sent": 78,
+      "sent": 77,
       "replied": 24,
       "unsent": 0,
-      "rate": 0.3076923076923077
+      "rate": 0.3116883116883117
     },
     {
       "name": "LinkedIn",
@@ -295,17 +295,17 @@
     },
     {
       "month": "2026-11",
-      "count": 39
+      "count": 38
     },
     {
       "month": "2026-12",
-      "count": 2
+      "count": 1
     }
   ],
   "workSetup": [
     {
       "label": "Remote",
-      "count": 328
+      "count": 326
     },
     {
       "label": "Onsite",
@@ -315,11 +315,11 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 1
+      "count": 0
     },
     {
       "label": "8–14d",
-      "count": 4
+      "count": 3
     },
     {
       "label": "15–30d",
