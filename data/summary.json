@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-08T18:37:55.102Z",
+  "generatedAt": "2026-12-09T05:46:25.864Z",
   "total": 330,
   "sent": 330,
   "unsent": 0,
   "replied": 141,
   "noReply": 189,
-  "open": 66,
+  "open": 65,
   "replyRate": 0.42727272727272725,
   "interviewRate": 0.045454545454545456,
   "ghostRate": 0.5727272727272728,
-  "rejected": 98,
-  "rejectionRate": 0.296969696969697,
+  "rejected": 99,
+  "rejectionRate": 0.3,
   "reached": [
     330,
     94,
-    34,
+    35,
     15,
     0
   ],
   "atStage": [
     236,
-    60,
-    19,
+    59,
+    20,
     15,
     0
   ],
@@ -55,7 +55,7 @@
       },
       {
         "status": "Viewed by Employer",
-        "count": 11
+        "count": 10
       },
       {
         "status": "Talent Pool",
@@ -77,7 +77,7 @@
       },
       {
         "status": "Rejected",
-        "count": 6
+        "count": 7
       }
     ],
     [
@@ -103,7 +103,7 @@
   "rejectedAt": [
     53,
     29,
-    6,
+    7,
     10,
     0
   ],
@@ -115,7 +115,7 @@
     },
     {
       "status": "Rejected",
-      "count": 88
+      "count": 89
     },
     {
       "status": "Applied",
@@ -135,7 +135,7 @@
     },
     {
       "status": "Viewed by Employer",
-      "count": 11
+      "count": 10
     },
     {
       "status": "Rejected after interview",
@@ -323,15 +323,15 @@
     },
     {
       "label": "15–30d",
-      "count": 10
+      "count": 8
     },
     {
       "label": "31–60d",
-      "count": 23
+      "count": 25
     },
     {
       "label": "60d+",
-      "count": 30
+      "count": 29
     }
   ],
   "followUps": {
