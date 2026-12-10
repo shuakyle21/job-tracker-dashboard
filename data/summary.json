@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-10T22:54:47.085Z",
-  "total": 332,
-  "sent": 332,
+  "generatedAt": "2026-12-10T23:30:25.844Z",
+  "total": 333,
+  "sent": 333,
   "unsent": 0,
   "replied": 141,
-  "noReply": 191,
-  "open": 67,
-  "replyRate": 0.4246987951807229,
-  "interviewRate": 0.045180722891566265,
-  "ghostRate": 0.5753012048192772,
+  "noReply": 192,
+  "open": 68,
+  "replyRate": 0.42342342342342343,
+  "interviewRate": 0.04504504504504504,
+  "ghostRate": 0.5765765765765766,
   "rejected": 99,
-  "rejectionRate": 0.29819277108433734,
+  "rejectionRate": 0.2972972972972973,
   "reached": [
-    332,
+    333,
     94,
     35,
     15,
     0
   ],
   "atStage": [
-    238,
+    239,
     59,
     20,
     15,
@@ -37,7 +37,7 @@
       },
       {
         "status": "Applied",
-        "count": 29
+        "count": 30
       },
       {
         "status": "Closed / Expired",
@@ -119,7 +119,7 @@
     },
     {
       "status": "Applied",
-      "count": 30
+      "count": 31
     },
     {
       "status": "Closed / Expired",
@@ -153,10 +153,10 @@
   "channels": [
     {
       "name": "Direct / Careers",
-      "sent": 152,
+      "sent": 153,
       "replied": 72,
       "unsent": 0,
-      "rate": 0.47368421052631576
+      "rate": 0.47058823529411764
     },
     {
       "name": "Jobstreet",
@@ -299,13 +299,13 @@
     },
     {
       "month": "2026-12",
-      "count": 3
+      "count": 4
     }
   ],
   "workSetup": [
     {
       "label": "Remote",
-      "count": 328
+      "count": 329
     },
     {
       "label": "Onsite",
