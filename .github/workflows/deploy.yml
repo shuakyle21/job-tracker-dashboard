@@ -131,8 +131,14 @@ jobs:
         env:
           DEPLOY_URL: ${{ steps.deploy.outputs.url }}
         run: |
-          code=$(curl -sS -o /tmp/live.html -w '%{http_code}' --retry 3 --retry-delay 3 "$DEPLOY_URL")
-          echo "HTTP $code from $DEPLOY_URL"
+          # A just-READY deployment URL can 404 (DEPLOYMENT_NOT_FOUND) for a moment while
+          # it reaches the edge; curl --retry skips 404s, so poll for up to ~60s ourselves.
+          for attempt in $(seq 1 12); do
+            code=$(curl -sS -o /tmp/live.html -w '%{http_code}' --retry 3 --retry-delay 3 "$DEPLOY_URL" || true)
+            echo "HTTP $code from $DEPLOY_URL (attempt $attempt)"
+            [[ "$code" == "200" ]] && break
+            sleep 5
+          done
           if [[ "$code" != "200" ]]; then
             echo "Bad status. Response body:"
             cat /tmp/live.html
