@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-14T14:18:33.911Z",
+  "generatedAt": "2026-12-14T14:26:14.329Z",
   "total": 334,
   "sent": 334,
   "unsent": 0,
-  "replied": 120,
-  "noReply": 214,
+  "replied": 119,
+  "noReply": 215,
   "open": 27,
-  "replyRate": 0.3592814371257485,
+  "replyRate": 0.3562874251497006,
   "interviewRate": 0.04491017964071856,
-  "ghostRate": 0.6407185628742516,
+  "ghostRate": 0.6437125748502994,
   "rejected": 99,
   "rejectionRate": 0.2964071856287425,
   "reached": [
     334,
-    93,
-    35,
+    92,
+    34,
     15,
     0
   ],
   "atStage": [
-    241,
+    242,
     58,
-    20,
+    19,
     15,
     0
   ],
@@ -41,7 +41,7 @@
       },
       {
         "status": "Applied",
-        "count": 10
+        "count": 11
       }
     ],
     [
@@ -65,7 +65,7 @@
     [
       {
         "status": "Assessment",
-        "count": 13
+        "count": 12
       },
       {
         "status": "Rejected",
@@ -114,12 +114,12 @@
       "count": 14
     },
     {
-      "status": "Assessment",
-      "count": 13
+      "status": "Applied",
+      "count": 12
     },
     {
-      "status": "Applied",
-      "count": 11
+      "status": "Assessment",
+      "count": 12
     },
     {
       "status": "Rejected after interview",
@@ -137,10 +137,10 @@
   "channels": [
     {
       "name": "Direct / Careers",
-      "sent": 153,
-      "replied": 63,
+      "sent": 152,
+      "replied": 62,
       "unsent": 0,
-      "rate": 0.4117647058823529
+      "rate": 0.40789473684210525
     },
     {
       "name": "Jobstreet",
@@ -179,10 +179,10 @@
     },
     {
       "name": "Online.jobs",
-      "sent": 4,
+      "sent": 5,
       "replied": 2,
       "unsent": 0,
-      "rate": 0.5
+      "rate": 0.4
     },
     {
       "name": "Torre.ai",
@@ -231,7 +231,7 @@
     },
     {
       "month": "2025-07",
-      "count": 27
+      "count": 26
     },
     {
       "month": "2025-08",
@@ -283,7 +283,7 @@
     },
     {
       "month": "2026-12",
-      "count": 5
+      "count": 6
     }
   ],
   "workSetup": [
@@ -299,7 +299,7 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 4
+      "count": 5
     },
     {
       "label": "8–14d",
@@ -315,7 +315,7 @@
     },
     {
       "label": "60d+",
-      "count": 13
+      "count": 12
     }
   ],
   "followUps": {
@@ -324,8 +324,8 @@
     "dueWeek": 0
   },
   "quality": {
-    "resume": 257,
+    "resume": 262,
     "cover": 8,
-    "tailored": 94
+    "tailored": 96
   }
 }
