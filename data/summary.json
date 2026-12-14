@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-14T14:26:14.329Z",
+  "generatedAt": "2026-12-14T14:26:44.526Z",
   "total": 334,
   "sent": 334,
   "unsent": 0,
-  "replied": 119,
-  "noReply": 215,
+  "replied": 120,
+  "noReply": 214,
   "open": 27,
-  "replyRate": 0.3562874251497006,
+  "replyRate": 0.3592814371257485,
   "interviewRate": 0.04491017964071856,
-  "ghostRate": 0.6437125748502994,
+  "ghostRate": 0.6407185628742516,
   "rejected": 99,
   "rejectionRate": 0.2964071856287425,
   "reached": [
@@ -82,7 +82,7 @@
         "count": 3
       },
       {
-        "status": "Applied",
+        "status": "Viewed by Employer",
         "count": 1
       },
       {
@@ -114,12 +114,12 @@
       "count": 14
     },
     {
-      "status": "Applied",
+      "status": "Assessment",
       "count": 12
     },
     {
-      "status": "Assessment",
-      "count": 12
+      "status": "Applied",
+      "count": 11
     },
     {
       "status": "Rejected after interview",
@@ -132,15 +132,19 @@
     {
       "status": "Interviewed",
       "count": 3
+    },
+    {
+      "status": "Viewed by Employer",
+      "count": 1
     }
   ],
   "channels": [
     {
       "name": "Direct / Careers",
       "sent": 152,
-      "replied": 62,
+      "replied": 63,
       "unsent": 0,
-      "rate": 0.40789473684210525
+      "rate": 0.4144736842105263
     },
     {
       "name": "Jobstreet",
