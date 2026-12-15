@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-15T02:10:18.035Z",
-  "total": 334,
-  "sent": 334,
+  "generatedAt": "2026-12-15T03:02:18.412Z",
+  "total": 335,
+  "sent": 335,
   "unsent": 0,
-  "replied": 121,
+  "replied": 122,
   "noReply": 213,
-  "open": 28,
-  "replyRate": 0.36227544910179643,
-  "interviewRate": 0.04491017964071856,
-  "ghostRate": 0.6377245508982036,
+  "open": 29,
+  "replyRate": 0.3641791044776119,
+  "interviewRate": 0.04477611940298507,
+  "ghostRate": 0.6358208955223881,
   "rejected": 99,
-  "rejectionRate": 0.2964071856287425,
+  "rejectionRate": 0.2955223880597015,
   "reached": [
-    334,
-    93,
+    335,
+    94,
     35,
     15,
     0
   ],
   "atStage": [
     241,
-    58,
+    59,
     20,
     15,
     0
@@ -60,6 +60,10 @@
       {
         "status": "Closed / Expired",
         "count": 2
+      },
+      {
+        "status": "Viewed by Employer",
+        "count": 1
       }
     ],
     [
@@ -135,7 +139,7 @@
     },
     {
       "status": "Viewed by Employer",
-      "count": 1
+      "count": 2
     }
   ],
   "channels": [
@@ -162,10 +166,10 @@
     },
     {
       "name": "Indeed",
-      "sent": 17,
-      "replied": 7,
+      "sent": 18,
+      "replied": 8,
       "unsent": 0,
-      "rate": 0.4117647058823529
+      "rate": 0.4444444444444444
     },
     {
       "name": "Direct Email",
@@ -287,13 +291,13 @@
     },
     {
       "month": "2026-12",
-      "count": 6
+      "count": 7
     }
   ],
   "workSetup": [
     {
       "label": "Remote",
-      "count": 330
+      "count": 331
     },
     {
       "label": "Onsite",
@@ -303,7 +307,7 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 5
+      "count": 6
     },
     {
       "label": "8–14d",
