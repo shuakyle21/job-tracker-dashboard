@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:04:25.953Z",
+  "generatedAt": "2026-12-19T05:21:13.982Z",
   "total": 335,
   "sent": 335,
   "unsent": 0,
@@ -307,19 +307,19 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 4
-    },
-    {
-      "label": "8–14d",
       "count": 2
     },
     {
+      "label": "8–14d",
+      "count": 4
+    },
+    {
       "label": "15–30d",
-      "count": 5
+      "count": 3
     },
     {
       "label": "31–60d",
-      "count": 4
+      "count": 6
     },
     {
       "label": "60d+",
