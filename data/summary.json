@@ -1,47 +1,47 @@
 {
-  "generatedAt": "2026-12-21T06:17:38.074Z",
-  "total": 337,
-  "sent": 337,
+  "generatedAt": "2026-12-21T06:56:18.741Z",
+  "total": 341,
+  "sent": 341,
   "unsent": 0,
-  "replied": 122,
-  "noReply": 215,
+  "replied": 127,
+  "noReply": 214,
   "open": 31,
-  "replyRate": 0.3620178041543027,
-  "interviewRate": 0.04451038575667656,
-  "ghostRate": 0.6379821958456974,
-  "rejected": 99,
-  "rejectionRate": 0.29376854599406527,
+  "replyRate": 0.3724340175953079,
+  "interviewRate": 0.04985337243401759,
+  "ghostRate": 0.6275659824046921,
+  "rejected": 102,
+  "rejectionRate": 0.2991202346041056,
   "reached": [
-    337,
-    94,
-    35,
-    15,
+    341,
+    98,
+    38,
+    17,
     0
   ],
   "atStage": [
     243,
-    59,
-    20,
-    15,
+    60,
+    21,
+    17,
     0
   ],
   "dropComposition": [
     [
       {
         "status": "No Response",
-        "count": 165
+        "count": 166
       },
       {
         "status": "Rejected",
         "count": 53
       },
       {
-        "status": "Applied",
+        "status": "Closed / Expired",
         "count": 13
       },
       {
-        "status": "Closed / Expired",
-        "count": 12
+        "status": "Applied",
+        "count": 11
       }
     ],
     [
@@ -64,6 +64,10 @@
       {
         "status": "Viewed by Employer",
         "count": 1
+      },
+      {
+        "status": "In Review",
+        "count": 1
       }
     ],
     [
@@ -73,24 +77,20 @@
       },
       {
         "status": "Rejected",
-        "count": 7
+        "count": 8
       }
     ],
     [
       {
         "status": "Rejected",
-        "count": 10
+        "count": 12
       },
       {
         "status": "Interviewed",
-        "count": 3
+        "count": 4
       },
       {
         "status": "Viewed by Employer",
-        "count": 1
-      },
-      {
-        "status": "No Response",
         "count": 1
       }
     ],
@@ -99,8 +99,8 @@
   "rejectedAt": [
     53,
     29,
-    7,
-    10,
+    8,
+    12,
     0
   ],
   "usedExplicitStage": true,
@@ -111,23 +111,23 @@
     },
     {
       "status": "Rejected",
-      "count": 89
+      "count": 90
     },
     {
       "status": "Closed / Expired",
-      "count": 14
+      "count": 15
     },
     {
       "status": "Assessment",
       "count": 13
     },
     {
-      "status": "Applied",
-      "count": 13
+      "status": "Rejected after interview",
+      "count": 12
     },
     {
-      "status": "Rejected after interview",
-      "count": 10
+      "status": "Applied",
+      "count": 11
     },
     {
       "status": "Talent Pool",
@@ -135,20 +135,24 @@
     },
     {
       "status": "Interviewed",
-      "count": 3
+      "count": 4
     },
     {
       "status": "Viewed by Employer",
       "count": 2
+    },
+    {
+      "status": "In Review",
+      "count": 1
     }
   ],
   "channels": [
     {
       "name": "Direct / Careers",
       "sent": 154,
-      "replied": 64,
+      "replied": 66,
       "unsent": 0,
-      "rate": 0.4155844155844156
+      "rate": 0.42857142857142855
     },
     {
       "name": "Jobstreet",
@@ -160,9 +164,9 @@
     {
       "name": "LinkedIn",
       "sent": 53,
-      "replied": 20,
+      "replied": 21,
       "unsent": 0,
-      "rate": 0.37735849056603776
+      "rate": 0.39622641509433965
     },
     {
       "name": "Indeed",
@@ -173,10 +177,10 @@
     },
     {
       "name": "Direct Email",
-      "sent": 17,
+      "sent": 18,
       "replied": 5,
       "unsent": 0,
-      "rate": 0.29411764705882354
+      "rate": 0.2777777777777778
     },
     {
       "name": "Kalibrr",
@@ -198,6 +202,13 @@
       "replied": 0,
       "unsent": 0,
       "rate": 0
+    },
+    {
+      "name": "Direct / ATS",
+      "sent": 2,
+      "replied": 2,
+      "unsent": 0,
+      "rate": 1
     },
     {
       "name": "Company/Career Site",
@@ -226,6 +237,13 @@
       "replied": 1,
       "unsent": 0,
       "rate": 1
+    },
+    {
+      "name": "Direct / Teamtailor",
+      "sent": 1,
+      "replied": 0,
+      "unsent": 0,
+      "rate": 0
     }
   ],
   "monthly": [
@@ -247,7 +265,7 @@
     },
     {
       "month": "2025-09",
-      "count": 7
+      "count": 9
     },
     {
       "month": "2025-10",
@@ -263,7 +281,7 @@
     },
     {
       "month": "2026-05",
-      "count": 14
+      "count": 15
     },
     {
       "month": "2026-06",
@@ -283,7 +301,7 @@
     },
     {
       "month": "2026-10",
-      "count": 48
+      "count": 50
     },
     {
       "month": "2026-11",
@@ -291,13 +309,13 @@
     },
     {
       "month": "2026-12",
-      "count": 9
+      "count": 8
     }
   ],
   "workSetup": [
     {
       "label": "Remote",
-      "count": 333
+      "count": 337
     },
     {
       "label": "Onsite",
@@ -307,7 +325,7 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 3
+      "count": 2
     },
     {
       "label": "8–14d",
@@ -319,7 +337,7 @@
     },
     {
       "label": "31–60d",
-      "count": 6
+      "count": 7
     },
     {
       "label": "60d+",
@@ -332,7 +350,7 @@
     "dueWeek": 0
   },
   "quality": {
-    "resume": 265,
+    "resume": 264,
     "cover": 8,
     "tailored": 96
   }
