@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:16:14.415Z",
+  "generatedAt": "2026-12-21T06:17:38.074Z",
   "total": 337,
   "sent": 337,
   "unsent": 0,
@@ -332,7 +332,7 @@
     "dueWeek": 0
   },
   "quality": {
-    "resume": 263,
+    "resume": 265,
     "cover": 8,
     "tailored": 96
   }
