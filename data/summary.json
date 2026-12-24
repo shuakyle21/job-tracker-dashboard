@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-24T06:14:37.594Z",
+  "generatedAt": "2026-12-24T09:00:59.608Z",
   "total": 341,
   "sent": 341,
   "unsent": 0,
-  "replied": 127,
-  "noReply": 214,
+  "replied": 128,
+  "noReply": 213,
   "open": 31,
-  "replyRate": 0.3724340175953079,
-  "interviewRate": 0.04985337243401759,
-  "ghostRate": 0.6275659824046921,
+  "replyRate": 0.375366568914956,
+  "interviewRate": 0.05278592375366569,
+  "ghostRate": 0.624633431085044,
   "rejected": 102,
   "rejectionRate": 0.2991202346041056,
   "reached": [
     341,
-    98,
-    38,
-    17,
+    99,
+    39,
+    18,
     0
   ],
   "atStage": [
-    243,
+    242,
     60,
     21,
-    17,
+    18,
     0
   ],
   "dropComposition": [
@@ -41,7 +41,7 @@
       },
       {
         "status": "Applied",
-        "count": 11
+        "count": 10
       }
     ],
     [
@@ -87,7 +87,7 @@
       },
       {
         "status": "Interviewed",
-        "count": 4
+        "count": 5
       },
       {
         "status": "Viewed by Employer",
@@ -127,15 +127,15 @@
     },
     {
       "status": "Applied",
-      "count": 11
+      "count": 10
+    },
+    {
+      "status": "Interviewed",
+      "count": 5
     },
     {
       "status": "Talent Pool",
       "count": 5
-    },
-    {
-      "status": "Interviewed",
-      "count": 4
     },
     {
       "status": "Viewed by Employer",
@@ -178,9 +178,9 @@
     {
       "name": "Direct Email",
       "sent": 18,
-      "replied": 5,
+      "replied": 6,
       "unsent": 0,
-      "rate": 0.2777777777777778
+      "rate": 0.3333333333333333
     },
     {
       "name": "Kalibrr",
@@ -347,11 +347,11 @@
   "followUps": {
     "overdue": 29,
     "dueToday": 0,
-    "dueWeek": 0
+    "dueWeek": 1
   },
   "quality": {
     "resume": 264,
     "cover": 8,
-    "tailored": 96
+    "tailored": 97
   }
 }
