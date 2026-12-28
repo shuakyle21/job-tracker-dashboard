@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:22:09.066Z",
+  "generatedAt": "2026-12-28T06:47:09.699Z",
   "total": 341,
   "sent": 341,
   "unsent": 0,
@@ -329,7 +329,7 @@
     },
     {
       "label": "8–14d",
-      "count": 2
+      "count": 1
     },
     {
       "label": "15–30d",
@@ -341,13 +341,13 @@
     },
     {
       "label": "60d+",
-      "count": 14
+      "count": 15
     }
   ],
   "followUps": {
     "overdue": 29,
-    "dueToday": 0,
-    "dueWeek": 1
+    "dueToday": 1,
+    "dueWeek": 0
   },
   "quality": {
     "resume": 264,
