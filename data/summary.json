@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:34:19.417Z",
+  "generatedAt": "2026-12-29T07:16:01.587Z",
   "total": 341,
   "sent": 341,
   "unsent": 0,
@@ -325,7 +325,7 @@
   "ageing": [
     {
       "label": "0–7d",
-      "count": 1
+      "count": 0
     },
     {
       "label": "8–14d",
@@ -333,7 +333,7 @@
     },
     {
       "label": "15–30d",
-      "count": 5
+      "count": 6
     },
     {
       "label": "31–60d",
@@ -345,8 +345,8 @@
     }
   ],
   "followUps": {
-    "overdue": 29,
-    "dueToday": 1,
+    "overdue": 30,
+    "dueToday": 0,
     "dueWeek": 0
   },
   "quality": {
