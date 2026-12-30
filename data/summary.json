@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-30T07:14:12.768Z",
-  "total": 341,
-  "sent": 341,
+  "generatedAt": "2026-12-30T08:42:38.927Z",
+  "total": 343,
+  "sent": 343,
   "unsent": 0,
   "replied": 128,
-  "noReply": 213,
-  "open": 30,
-  "replyRate": 0.375366568914956,
-  "interviewRate": 0.05278592375366569,
-  "ghostRate": 0.624633431085044,
+  "noReply": 215,
+  "open": 32,
+  "replyRate": 0.37317784256559766,
+  "interviewRate": 0.052478134110787174,
+  "ghostRate": 0.6268221574344023,
   "rejected": 102,
-  "rejectionRate": 0.2991202346041056,
+  "rejectionRate": 0.29737609329446063,
   "reached": [
-    341,
+    343,
     99,
     39,
     18,
     1
   ],
   "atStage": [
-    242,
+    244,
     60,
     21,
     17,
@@ -41,7 +41,7 @@
       },
       {
         "status": "Applied",
-        "count": 10
+        "count": 12
       }
     ],
     [
@@ -127,12 +127,12 @@
       "count": 13
     },
     {
-      "status": "Rejected after interview",
+      "status": "Applied",
       "count": 12
     },
     {
-      "status": "Applied",
-      "count": 10
+      "status": "Rejected after interview",
+      "count": 12
     },
     {
       "status": "Talent Pool",
@@ -158,10 +158,10 @@
   "channels": [
     {
       "name": "Direct / Careers",
-      "sent": 154,
+      "sent": 156,
       "replied": 66,
       "unsent": 0,
-      "rate": 0.42857142857142855
+      "rate": 0.4230769230769231
     },
     {
       "name": "Jobstreet",
@@ -318,13 +318,13 @@
     },
     {
       "month": "2026-12",
-      "count": 8
+      "count": 10
     }
   ],
   "workSetup": [
     {
       "label": "Remote",
-      "count": 337
+      "count": 339
     },
     {
       "label": "Onsite",
@@ -338,7 +338,7 @@
     },
     {
       "label": "8–14d",
-      "count": 1
+      "count": 3
     },
     {
       "label": "15–30d",
