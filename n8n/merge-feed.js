@@ -26,11 +26,11 @@ const FEED_STATUS = {
 
 // How far along a status is, for "may this replace that?". Not the funnel
 // stage: a rejection ends an application at any stage, so it outranks
-// everything except an offer.
+// everything except an offer. Accepted is set by hand and is final.
 const RANK = {
   'Materials Ready — VERIFY': 0, 'Applied': 1, 'No Response': 1,
   'Viewed by Employer': 2, 'In Review': 2, 'Talent Pool': 3, 'Assessment': 3,
-  'Interviewed': 4, 'Closed / Expired': 5, 'Rejected': 5, 'Withdrawn': 5, 'Offer': 6,
+  'Interviewed': 4, 'Closed / Expired': 5, 'Rejected': 5, 'Withdrawn': 5, 'Offer': 6, 'Accepted': 7,
 };
 
 // Feed's Source select predates Job Platform and uses its own spellings.

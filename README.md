@@ -60,7 +60,7 @@ that a later email about the same job could match.
 
 - It keeps the earliest date and the highest stage.
 - A status never regresses. A late confirmation cannot set an interviewing application back to
-  "Applied". Rejected outranks everything except Offer.
+  "Applied". Rejected outranks everything except Offer and Accepted.
 - Fields such as `Job Platform`, `Company` and `Source` are filled only when empty, so hand
   edits are kept.
 

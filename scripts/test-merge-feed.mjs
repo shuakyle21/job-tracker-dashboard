@@ -85,6 +85,13 @@ const cases = [
     email: email({ status: "rejected" }),
     want: { "Status": "Offer", "Max Stage": 5 },
   },
+  // Accepted is only ever set by hand, and nothing an email says can undo it.
+  ...["applied", "rejected", "offer"].map((status) => ({
+    name: `a later "${status}" email doesn't replace Accepted`,
+    row: { "Status": "Accepted", "Max Stage": 2 },
+    email: email({ status }),
+    want: { "Status": "Accepted" },
+  })),
   {
     name: "unknown status keeps the existing one",
     row: { "Status": "In Review" },

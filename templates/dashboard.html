@@ -391,6 +391,7 @@
      indistinguishable. Greens read as progress, ambers as in-flight, red as a no,
      and the silence family gets its own separable steps. ---- */
   const STATUS_COLOR = {
+    "accepted":                 "#14532D",
     "offer":                    "#219653",
     "interviewed":              "#10B981",
     "interview scheduled":      "#34D399",
@@ -473,7 +474,7 @@
       chart: { ...base.chart, type: "bar", height: 300 },
       series: [{ name: "Applications", data: D.reached }],
       xaxis: { categories: ["Applied", "Replied", "Assessment", "Interview", "Offer"],
-               max: Math.ceil(D.reached[0] * 1.2), axisBorder: { show: false }, axisTicks: { show: false } },
+               min: 0, max: Math.ceil(D.reached[0] * 1.2), axisBorder: { show: false }, axisTicks: { show: false } },
       // position:"top" on a horizontal bar means "past the bar end", which keeps the
       // label in ink on the card instead of dark-on-dark inside the fill.
       plotOptions: { bar: { horizontal: true, borderRadius: 4, borderRadiusApplication: "end",

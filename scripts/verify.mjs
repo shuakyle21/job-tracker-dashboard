@@ -569,9 +569,10 @@ const afterInterview = fixture.byStatus.find(s => s.status === "Rejected after i
 check("status mix splits out the rejections after an interview",
   afterInterview === fixture.rejectedAt[3] + fixture.rejectedAt[4], `${afterInterview} vs ${fixture.rejectedAt[3] + fixture.rejectedAt[4]}`);
 
-// Two rows the live base actually had: an empty Airtable line, and an
-// "Assessment" with a stale Max Stage of 1. The first must not count at all; the
-// second must sit at Assessment in the funnel, matching the status mix.
+// Rows the live base actually had: an empty Airtable line, an "Assessment" with a
+// stale Max Stage of 1, and an "Accepted" with a stale Max Stage of 2. The first
+// must not count at all; the others must sit at Assessment and Offer in the
+// funnel, matching the status mix.
 console.log("\nEdge-case rows");
 {
   const base = JSON.parse(await readFile(join(ROOT, "sample-feed.json"), "utf8"));
@@ -581,6 +582,8 @@ console.log("\nEdge-case rows");
     { id: "recEdgeNoStatus01", createdTime: "2026-05-01T00:00:00.000Z", fields: { "Max Stage": 1 } },
     { id: "recEdgeLowStage01", createdTime: "2026-05-01T00:00:00.000Z",
       fields: { "Date Applied": "2026-05-01", Source: "Jobstreet", Status: "Assessment", "Max Stage": 1 } },
+    { id: "recEdgeAccepted01", createdTime: "2026-05-01T00:00:00.000Z",
+      fields: { "Date Applied": "2026-05-01", Source: "Jobstreet", Status: "Accepted", "Max Stage": 2 } },
   );
   const dir = await mkdtemp(join(tmpdir(), "verify-edge-"));
   const path = join(dir, "feed.json");
@@ -588,10 +591,14 @@ console.log("\nEdge-case rows");
   await build({ FEED_FIXTURE: path });
   const edge = JSON.parse(await readFile(join(ROOT, "dist/data/summary.json"), "utf8"));
   await rm(dir, { recursive: true, force: true });
-  check("empty and no-Status Feed rows are not counted", edge.total === fixture.total + 1, `${edge.total} vs ${fixture.total + 1}`);
+  check("empty and no-Status Feed rows are not counted", edge.total === fixture.total + 2, `${edge.total} vs ${fixture.total + 2}`);
   check("no (blank) status slice", !edge.byStatus.some(s => s.status === "(blank)"));
   check("Max Stage never pulls a row below its status",
-    edge.reached[2] === fixture.reached[2] + 1, `${edge.reached[2]} vs ${fixture.reached[2] + 1}`);
+    edge.reached[2] === fixture.reached[2] + 2, `${edge.reached[2]} vs ${fixture.reached[2] + 2}`);
+  check("an accepted offer counts as an offer",
+    edge.reached[4] === fixture.reached[4] + 1, `${edge.reached[4]} vs ${fixture.reached[4] + 1}`);
+  // Only the Assessment row is still waiting on an answer.
+  check("an accepted offer is not still open", edge.open === fixture.open + 1, `${edge.open} vs ${fixture.open + 1}`);
   // Restore the plain fixture build so dist/ stays deterministic.
   await build({ FEED_FIXTURE: "./sample-feed.json" });
 }
