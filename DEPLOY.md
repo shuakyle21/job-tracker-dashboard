@@ -161,7 +161,8 @@ row that fills itself in. The merge (`n8n/merge-feed.js`, tested by
 - `Date Applied` keeps the earliest date seen.
 - `Max Stage` keeps the highest stage seen.
 - `Status` only advances. A late "thanks for applying" never overwrites "Interviewed".
-  "Rejected" outranks every status except "Offer".
+  "Rejected" outranks every status except "Offer" and "Accepted". Set "Accepted" by hand when
+  you take an offer: the dashboard counts it as an offer and no email replaces it.
 - `Job Platform`, `Company`, `Source` and `Job Role` are only filled when empty, so your edits
   win.
 - `Source` comes from `Job Platform` and is only ever set to a choice `Source` already has

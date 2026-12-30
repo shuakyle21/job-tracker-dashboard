@@ -161,6 +161,7 @@ const STAGE_OF_STATUS = {
   "interview scheduled": 4,
   "interviewed": 4,
   "offer": 5,
+  "accepted": 5,
 };
 
 /**
@@ -174,7 +175,7 @@ const NO_REPLY_STATUSES = new Set(["applied", "no response", "closed / expired"]
 
 /** Terminal states. Used only for "still open", never for a rate. */
 const DEAD_STATUSES = new Set([
-  "rejected", "closed / expired", "withdrawn", "no response", "talent pool",
+  "rejected", "closed / expired", "withdrawn", "no response", "talent pool", "accepted",
 ]);
 
 // Max Stage can only raise a row above what its status implies, never lower it.
