@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:38:58.217Z",
+  "generatedAt": "2026-12-30T06:51:02.761Z",
   "total": 341,
   "sent": 341,
   "unsent": 0,
@@ -7,22 +7,22 @@
   "noReply": 213,
   "open": 31,
   "replyRate": 0.375366568914956,
-  "interviewRate": 0.05278592375366569,
+  "interviewRate": 0.04985337243401759,
   "ghostRate": 0.624633431085044,
   "rejected": 102,
   "rejectionRate": 0.2991202346041056,
   "reached": [
     341,
     99,
-    39,
-    18,
+    38,
+    17,
     0
   ],
   "atStage": [
     242,
-    60,
+    61,
     21,
-    18,
+    17,
     0
   ],
   "dropComposition": [
@@ -68,6 +68,10 @@
       {
         "status": "In Review",
         "count": 1
+      },
+      {
+        "status": "Accepted",
+        "count": 1
       }
     ],
     [
@@ -87,7 +91,7 @@
       },
       {
         "status": "Interviewed",
-        "count": 5
+        "count": 4
       },
       {
         "status": "Viewed by Employer",
@@ -130,12 +134,12 @@
       "count": 10
     },
     {
-      "status": "Interviewed",
+      "status": "Talent Pool",
       "count": 5
     },
     {
-      "status": "Talent Pool",
-      "count": 5
+      "status": "Interviewed",
+      "count": 4
     },
     {
       "status": "Viewed by Employer",
@@ -143,6 +147,10 @@
     },
     {
       "status": "In Review",
+      "count": 1
+    },
+    {
+      "status": "Accepted",
       "count": 1
     }
   ],
