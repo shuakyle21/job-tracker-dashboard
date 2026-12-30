@@ -244,5 +244,36 @@ for (const [field, want] of Object.entries(unparsedRow())) {
   expect("job-board email with a contact still stays unparsed", got.parsed, false);
 }
 
+{
+  // Your own name is in every email you're greeted in, so the model can hand it
+  // back as the job title. A person's name must never become the Feed key.
+  const title = (over, guess) => apply(
+    agentReply({ status: "interview scheduled", company: null, job_title: guess, max_stage: 1 }),
+    unparsedRow({ job_title: "", application_key: "", contact_name: "Pat Lee", contact_address: "pat@example.com", ...over }),
+  );
+  const cases = [
+    ["greeted name before the role in the subject", { subject: "Sam Cruz | Data Engineer Role Discussion", raw_text: "Hi Sam, let us talk." }, "Sam Cruz", "Data Engineer"],
+    ["extra whitespace around the name", { subject: "Sam  Cruz  |  Data Engineer ", raw_text: "Hi   Sam,\nlet us talk." }, "  Sam  Cruz ", "Data Engineer"],
+    ["contact's name, never greeted", { contact_name: "Sam Cruz | Recruiting", subject: "Data Engineer Role", raw_text: "Regards, Sam Cruz" }, "Sam Cruz", "Data Engineer"],
+    ["name with regex characters", { contact_name: "Sam (Jr+", subject: "Data Engineer", raw_text: "Hello Sam (Jr+" }, "Sam (Jr+", "Data Engineer"],
+    ["name the rules took for the title", { job_title: "Sam Cruz", subject: "Sam Cruz - Data Engineer", raw_text: "Dear Sam," }, null, "Data Engineer"],
+    ["name only in the subject, model found nothing", { subject: "Sam Cruz | Data Engineer", raw_text: "Hi Sam," }, null, "Data Engineer"],
+    ["name and no role anywhere", { subject: "Sam Cruz", raw_text: "Hi Sam," }, "Sam Cruz", ""],
+    // Real titles that must survive.
+    ["model title first in the subject", { subject: "Backend Engineer | Acme Robotics", raw_text: "Hi Sam, about Backend Engineer." }, "Backend Engineer", "Backend Engineer"],
+    ["rule title first in the subject", { job_title: "Backend Engineer", subject: "Backend Engineer | Acme Robotics", raw_text: "Hi Sam," }, null, "Backend Engineer"],
+    ["title greeted as a role", { subject: "Next steps", raw_text: "Dear Data Engineer applicant," }, "Data Engineer", "Data Engineer"],
+    ["title partly matching the contact", { contact_name: "Bookkeeper Hub", subject: "Next steps", raw_text: "Hi Sam, the Bookkeeper job" }, "Bookkeeper", "Bookkeeper"],
+    ["no contact name, title 0", { contact_name: "", subject: "Web Application Developer", raw_text: "" }, 0, "Web Application Developer"],
+    ["contact name missing from the row", { contact_name: undefined, subject: "Data Engineer", raw_text: undefined }, "", "Data Engineer"],
+  ];
+  for (const [label, over, guess, want] of cases) expect(`person name: ${label} → title`, title(over, guess).job_title, want);
+
+  const [, named, guess] = cases[0];
+  expect("person name: key uses the role", title(named, guess).application_key, "acme robotics|data engineer");
+  const none = cases.find(([l]) => l === "name and no role anywhere");
+  expect("person name: no role → stays at Needs Review", title(none[1], none[2]).parsed, false);
+}
+
 console.log(failures ? `\n${failures} check(s) failed\n` : "\nAll LLM fallback checks passed\n");
 process.exit(failures ? 1 : 0);
