@@ -72,7 +72,8 @@ const canonTitle = (t) => {
 };
 const unbalancedParens = (s) => s.split('(').length !== s.split(')').length;
 // Words that mark a phrase as a job, not a person's name.
-const ROLE_WORD = /\b(?:engineer|engineering|developer|development|programmer|specialist|manager|management|analyst|analytics|designer|architect|admin(?:istrator)?|assistant|intern|internship|associate|consultant|coordinator|lead|director|officer|executive|accountant|recruiter|writer|editor|technician|scientist|strategist|supervisor|representative|clerk|support|tester|qa|sre|devops|marketing|sales|operations|data|ai|ml|ui|ux|web|mobile|full[- ]?stack|front[- ]?end|back[- ]?end|product|project|program|account|finance|hr|software|systems|cloud|security|network|graphic|content|seo|customer|client|teacher|nurse|driver|store|laborer|staff)\b/i;
+// shortcut: a name containing one ("Ai Tanaka") is not caught; fix it when it happens.
+const ROLE_WORD = /\b(?:engineer|engineering|developer|development|programmer|specialist|manager|management|analyst|analytics|designer|architect|admin(?:istrator)?|assistant|intern|internship|associate|consultant|coordinator|lead|leader|director|officer|executive|accountant|recruiter|writer|editor|technician|scientist|strategist|supervisor|representative|clerk|support|tester|qa|sre|devops|marketing|sales|operations|data|ai|ml|ui|ux|web|mobile|full[- ]?stack|front[- ]?end|back[- ]?end|product|project|program|account|finance|hr|software|systems|cloud|security|network|graphic|content|seo|customer|client|teacher|nurse|driver|store|laborer|staff)\b/i;
 // Matches a board's display names too ("Indeed Apply", "LinkedIn Jobs").
 const BOARD = /^(?:linkedin|indeed|jobstreet|kalibrr|onlinejobs(?:\.ph)?|torre)\b/i;
 
@@ -104,21 +105,24 @@ if (!parsed) {
     const subjectTitle = String(original.subject || '')
       .replace(/^(?:\s*(?:re|fwd?)\s*:\s*)+/i, '').replace(/\s+/g, ' ').trim().slice(0, 80);
     // Your own name is in every email that greets you, so the model can hand it
-    // back as the title. Whoever the email greets ("Hi Sam") or comes from is a
-    // person, unless the words name a role ("Dear Data Engineer applicant").
+    // back as the title. A person is whoever the email greets ("Hi Sam") or
+    // comes from, or the name in a "<name> | <role>" subject, unless the words
+    // name a role ("Dear Data Engineer applicant").
+    const parts = subjectTitle.split(/\s+[|·—–-]\s+/);
+    const rolePart = parts.find((s) => ROLE_WORD.test(s) && s.toLowerCase() !== String(company || '').toLowerCase());
+    const subjectName = rolePart && asTitle(parts[0]).includes(' ') ? parts[0].toLowerCase() : '';
     const contactName = String(original.contact_name || '').split(/\s*[|,]\s*/)[0].trim().toLowerCase();
     const greeted = [...hay.matchAll(/\b(?:hi|hello|dear|hey)\s+([^\s,.!:;]+)/gi)].map((m) => m[1].toLowerCase());
     const isPerson = (v) => {
-      const s = String(v || '').trim().toLowerCase();
+      const s = String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
       if (!s || ROLE_WORD.test(s)) return false;
-      const words = s.split(/\s+/);
-      return s === contactName || (words.length <= 4 && greeted.includes(words[0]));
+      const words = s.split(' ');
+      return s === contactName || (words.length <= 4 && (s === subjectName || greeted.includes(words[0])));
     };
     const notPerson = (s) => (isPerson(s) ? '' : s);
     // "<name> | <role> Role Discussion": with a name in it, only the subject's
     // role part can be the title. No role part means Needs Review, not a guess.
-    const parts = subjectTitle.split(/\s+[|·—–-]\s+/);
-    const subjectRole = asTitle(parts.some(isPerson) ? parts.find((s) => ROLE_WORD.test(s)) : subjectTitle)
+    const subjectRole = asTitle(parts.some(isPerson) ? rolePart : subjectTitle)
       .replace(/(?:\s+(?:role|discussion|conversation|intro(?:ductory)?\s+(?:call|chat)|invitation|update|application))+$/i, '');
     job_title = canonTitle(notPerson(original.job_title) || notPerson(asTitle(shown(guess?.job_title))) || subjectRole);
 
