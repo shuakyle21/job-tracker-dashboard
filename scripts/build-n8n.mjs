@@ -62,6 +62,7 @@ const BASE_ID = "appRlqw66Sxzjpnf6";
 const INBOX_TABLE_ID = "tbl2ASezOoTqS4qok";
 const REVIEW_TABLE_ID = "tblwEyImuS3hgYGFK";
 const FEED_TABLE_ID = "tblPZSpJ8P4iFuAhX";
+const LLM_LOG_TABLE_ID = "tblD38OvBUkqVPcxB";
 
 // Hybrid fallback: only called for emails the rules in parse-email.js
 // couldn't classify. "Job Email Classifier" is an n8n Agent with no tools and
@@ -160,7 +161,7 @@ function columns(fields, key = "message_id") {
       required: false,
       defaultMatch: f === key,
       display: true,
-      type: f === "max_stage" || f === "Max Stage" ? "number" : "string",
+      type: f === "max_stage" || f === "Max Stage" || f.endsWith("_tokens") ? "number" : "string",
       canBeUsedToMatch: true,
     })),
   };
@@ -213,7 +214,70 @@ function airtableNode(name, tableId, fields, position, key = "message_id") {
   };
 }
 
+// The LLM cost log: tokens per fallback call, no email content. The router
+// picks the model ("auto"), so there is no fixed price to multiply by. A failed
+// call is logged too, with zero tokens and finish_reason "error".
+const llmLog = airtableNode("Write LLM Log", LLM_LOG_TABLE_ID, [
+  "message_id", "logged_at", "prompt_tokens", "completion_tokens", "total_tokens", "finish_reason",
+], [800, 640]);
+Object.assign(llmLog.parameters.columns.value, {
+  message_id: ex("{{ $('Parse Job Email').item.json.message_id }}"),
+  logged_at: ex("{{ $now.toISO() }}"),
+  prompt_tokens: ex("{{ $json.usage?.promptTokens ?? 0 }}"),
+  completion_tokens: ex("{{ $json.usage?.completionTokens ?? 0 }}"),
+  total_tokens: ex("{{ $json.usage?.totalTokens ?? 0 }}"),
+  finish_reason: ex("{{ $json.finishReason ?? 'error' }}"),
+});
+
+// Weekly report by email. It reads the committed aggregates, so it can carry no
+// company or contact data. The recipient is the Gmail account's own address,
+// looked up at run time to keep it out of this public repo. The subject and body
+// must not match JOB_MAIL_QUERY, or the ingest would read its own report.
+const SUMMARY_URL = "https://raw.githubusercontent.com/shuakyle21/job-tracker-dashboard/main/data/summary.json";
+const GMAIL_CREDENTIAL = { gmailOAuth2: { id: "REPLACE_ME", name: "Gmail account" } };
+const httpGet = (id, name, position, parameters, extra = {}) => ({
+  parameters, type: "n8n-nodes-base.httpRequest", typeVersion: 4.5, position, id, name,
+  retryOnFail: true, maxTries: 3, waitBetweenTries: 5000, ...extra,
+});
+const summary = (path) => `{{ $('Fetch Summary').first().json.${path} }}`;
+const reportNodes = [
+  {
+    parameters: { rule: { interval: [{ field: "weeks", weeksInterval: 1, triggerAtDay: [1], triggerAtHour: 8 }] } },
+    type: "n8n-nodes-base.scheduleTrigger", typeVersion: 1.2, position: [0, 1280],
+    id: "weekly-report", name: "Weekly Report",
+  },
+  httpGet("report-summary", "Fetch Summary", [220, 1280],
+    { url: SUMMARY_URL, options: { response: { response: { responseFormat: "json" } } } }),
+  httpGet("report-recipient", "Find My Address", [440, 1280], {
+    url: "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+    authentication: "predefinedCredentialType", nodeCredentialType: "gmailOAuth2", options: {},
+  }, { credentials: GMAIL_CREDENTIAL }),
+  {
+    parameters: {
+      sendTo: ex("{{ $json.emailAddress }}"),
+      subject: "Job tracker weekly report",
+      emailType: "text",
+      message: ex([
+        `Data as of ${summary("generatedAt")}`,
+        "",
+        `Total tracked: ${summary("total")}`,
+        `Replied: ${summary("replied")}`,
+        `No reply: ${summary("noReply")}`,
+        `Still open: ${summary("open")}`,
+        `Rejected: ${summary("rejected")}`,
+        `Follow-ups due this week: ${summary("followUps.dueWeek")}`,
+      ].join("\n")),
+      options: { appendAttribution: false },
+    },
+    type: "n8n-nodes-base.gmail", typeVersion: 2.2, position: [660, 1280],
+    id: "report-send", name: "Email Report",
+    credentials: GMAIL_CREDENTIAL,
+  },
+];
+
 const nodes = [
+  llmLog,
+  ...reportNodes,
   {
     parameters: {
       pollTimes: { item: [{ mode: "everyX", value: 15, unit: "minutes" }] },
@@ -582,7 +646,11 @@ const workflow = {
         [{ node: "Join Parsed Paths", type: "main", index: 0 }],
       ],
     },
-    "Classify With LLM": { main: one("Apply LLM Fallback") },
+    // The log branch sits below the main one, so it runs after it.
+    "Classify With LLM": { main: [[...one("Apply LLM Fallback")[0], ...one("Write LLM Log")[0]]] },
+    "Weekly Report": { main: one("Fetch Summary") },
+    "Fetch Summary": { main: one("Find My Address") },
+    "Find My Address": { main: one("Email Report") },
     "Apply LLM Fallback": { main: [[{ node: "Join Parsed Paths", type: "main", index: 1 }]] },
     "Join Parsed Paths": { main: one("Classified?") },
     "Classified?": {

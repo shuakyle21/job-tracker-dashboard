@@ -204,6 +204,13 @@ async function assertIngestWorkflow() {
   check("LLM fallback degrades gracefully on error",
     byName["Classify With LLM"]?.onError === "continueRegularOutput");
 
+  check("every LLM call is logged with its token usage",
+    wf.connections["Classify With LLM"]?.main[0].some((c) => c.node === "Write LLM Log")
+      && /usage/.test(byName["Write LLM Log"]?.parameters.columns.value.total_tokens ?? ""));
+  check("weekly report is scheduled and emailed to no hard-coded address",
+    wf.connections["Weekly Report"] !== undefined
+      && /^=\{\{ \$json\.emailAddress \}\}$/.test(byName["Email Report"]?.parameters.sendTo ?? ""));
+
   // Exactly-once. The Gmail query must exclude the label the workflow applies,
   // or the label is decoration and every poll reprocesses every email.
   const q = byName["Poll Gmail"]?.parameters.filters?.q ?? "";
@@ -378,7 +385,7 @@ async function assertIngestWorkflow() {
       && wf.connections["Poll Gmail"]?.main[0]?.[0]?.node === "Skip Already Seen");
 
   assertAlerted(wf);
-  assertGraph(wf, ["Poll Gmail", "Backfill (manual)", "Ingest Backlog Check"]);
+  assertGraph(wf, ["Poll Gmail", "Backfill (manual)", "Ingest Backlog Check", "Weekly Report"]);
   return wf;
 }
 

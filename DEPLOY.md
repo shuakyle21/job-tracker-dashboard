@@ -127,7 +127,7 @@ symlink swap was.
 
 ### 3.1 Airtable tables
 
-n8n writes to three tables in the same base.
+n8n writes to four tables in the same base.
 
 **`Inbox`**: one row per classified email:
 
@@ -145,6 +145,14 @@ message_id  thread_id  received_at  from_address  subject  status  company  job_
 `max_stage`, which is a Number. Both tables are upserted on `message_id`, so a re-poll updates
 the same row instead of adding a duplicate. They are a *message* log: two emails about one job
 are two rows.
+
+**`LLM Log`**: one row per LLM fallback call, upserted on `message_id` (primary field):
+
+```
+message_id  logged_at  prompt_tokens  completion_tokens  total_tokens  finish_reason
+```
+
+The three `*_tokens` fields are Numbers; the rest are Single line text.
 
 **`Feed`**: the tracker. Add three fields to it:
 
@@ -221,6 +229,7 @@ ids are already filled in. Credentials are not:
 |---|---|
 | **Poll Gmail**, **Fetch Job Mail**, **Mark Email Processed** | your Gmail credential |
 | **Write to Inbox**, **Write to Needs Review**, **Find Feed Row**, **Upsert Feed** | an Airtable personal access token with `data.records:read` and `data.records:write` on this base. This is a *second* token: the `AIRTABLE_API_KEY` secret in §2.6 is read-only and belongs to the dashboard build |
+| **Write LLM Log**, **Email Report**, **Find My Address** | the same Airtable and Gmail credentials as the other nodes (table: §3.1) |
 | **Classify With LLM** | nothing. It messages the n8n Agent **Job Email Classifier** (id in `scripts/build-n8n.mjs`'s `CLASSIFIER_AGENT_ID`), which holds its own model credential. The Agent must be published and must have no tools and no memory. Only called for emails the rules in `n8n/parse-email.js` couldn't classify |
 
 This workflow doesn't call GitHub. Rebuilds come from the Feed webhook in §3.6, which fires on
