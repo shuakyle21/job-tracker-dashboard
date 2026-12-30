@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-30T06:51:02.761Z",
+  "generatedAt": "2026-12-30T07:14:12.768Z",
   "total": 341,
   "sent": 341,
   "unsent": 0,
   "replied": 128,
   "noReply": 213,
-  "open": 31,
+  "open": 30,
   "replyRate": 0.375366568914956,
-  "interviewRate": 0.04985337243401759,
+  "interviewRate": 0.05278592375366569,
   "ghostRate": 0.624633431085044,
   "rejected": 102,
   "rejectionRate": 0.2991202346041056,
   "reached": [
     341,
     99,
-    38,
-    17,
-    0
+    39,
+    18,
+    1
   ],
   "atStage": [
     242,
-    61,
+    60,
     21,
     17,
-    0
+    1
   ],
   "dropComposition": [
     [
@@ -68,10 +68,6 @@
       {
         "status": "In Review",
         "count": 1
-      },
-      {
-        "status": "Accepted",
-        "count": 1
       }
     ],
     [
@@ -98,7 +94,12 @@
         "count": 1
       }
     ],
-    []
+    [
+      {
+        "status": "Accepted",
+        "count": 1
+      }
+    ]
   ],
   "rejectedAt": [
     53,
@@ -341,7 +342,7 @@
     },
     {
       "label": "15–30d",
-      "count": 6
+      "count": 5
     },
     {
       "label": "31–60d",
