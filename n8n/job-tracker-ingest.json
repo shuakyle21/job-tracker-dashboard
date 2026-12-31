@@ -3,6 +3,210 @@
   "nodes": [
     {
       "parameters": {
+        "authentication": "airtableTokenApi",
+        "resource": "record",
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "appRlqw66Sxzjpnf6"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tblD38OvBUkqVPcxB"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "message_id"
+          ],
+          "value": {
+            "message_id": "={{ $('Parse Job Email').item.json.message_id }}",
+            "logged_at": "={{ $now.toISO() }}",
+            "prompt_tokens": "={{ $json.usage?.promptTokens ?? 0 }}",
+            "completion_tokens": "={{ $json.usage?.completionTokens ?? 0 }}",
+            "total_tokens": "={{ $json.usage?.totalTokens ?? 0 }}",
+            "finish_reason": "={{ $json.finishReason ?? 'error' }}"
+          },
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "logged_at",
+              "displayName": "logged_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt_tokens",
+              "displayName": "prompt_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "completion_tokens",
+              "displayName": "completion_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_tokens",
+              "displayName": "total_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "finish_reason",
+              "displayName": "finish_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        640
+      ],
+      "id": "airtable-tblD38OvBUkqVPcxB",
+      "name": "Write LLM Log",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "REPLACE_ME",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1280
+      ],
+      "id": "weekly-report",
+      "name": "Weekly Report"
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/shuakyle21/job-tracker-dashboard/main/data/summary.json",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        1280
+      ],
+      "id": "report-summary",
+      "name": "Fetch Summary",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        1280
+      ],
+      "id": "report-recipient",
+      "name": "Find My Address",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_ME",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.emailAddress }}",
+        "subject": "Job tracker weekly report",
+        "emailType": "text",
+        "message": "=Data as of {{ $('Fetch Summary').first().json.generatedAt }}\n\nTotal tracked: {{ $('Fetch Summary').first().json.total }}\nReplied: {{ $('Fetch Summary').first().json.replied }}\nNo reply: {{ $('Fetch Summary').first().json.noReply }}\nStill open: {{ $('Fetch Summary').first().json.open }}\nRejected: {{ $('Fetch Summary').first().json.rejected }}\nFollow-ups due this week: {{ $('Fetch Summary').first().json.followUps.dueWeek }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        1280
+      ],
+      "id": "report-send",
+      "name": "Email Report",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_ME",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
         "pollTimes": {
           "item": [
             {
@@ -826,8 +1030,8 @@
         -40,
         20
       ],
-      "id": "sticky-20",
-      "name": "Note 20"
+      "id": "sticky-25",
+      "name": "Note 25"
     },
     {
       "parameters": {
@@ -842,8 +1046,8 @@
         400,
         60
       ],
-      "id": "sticky-21",
-      "name": "Note 21"
+      "id": "sticky-26",
+      "name": "Note 26"
     },
     {
       "parameters": {
@@ -858,8 +1062,8 @@
         820,
         20
       ],
-      "id": "sticky-22",
-      "name": "Note 22"
+      "id": "sticky-27",
+      "name": "Note 27"
     },
     {
       "parameters": {
@@ -874,8 +1078,8 @@
         -40,
         1060
       ],
-      "id": "sticky-23",
-      "name": "Note 23"
+      "id": "sticky-28",
+      "name": "Note 28"
     },
     {
       "parameters": {
@@ -890,8 +1094,8 @@
         1760,
         20
       ],
-      "id": "sticky-24",
-      "name": "Note 24"
+      "id": "sticky-29",
+      "name": "Note 29"
     }
   ],
   "connections": {
@@ -973,6 +1177,44 @@
         [
           {
             "node": "Apply LLM Fallback",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Write LLM Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Report": {
+      "main": [
+        [
+          {
+            "node": "Fetch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Summary": {
+      "main": [
+        [
+          {
+            "node": "Find My Address",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find My Address": {
+      "main": [
+        [
+          {
+            "node": "Email Report",
             "type": "main",
             "index": 0
           }

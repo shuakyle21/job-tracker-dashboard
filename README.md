@@ -109,6 +109,36 @@ three workflows, all generated from this repo by `scripts/build-n8n.mjs`:
 | `job-tracker-feed-sync.json` | Airtable webhook → `repository_dispatch`, plus the daily keep-alive |
 | `job-tracker-error-alert.json` | Error Trigger → Telegram; the error workflow of the other two |
 
+### Reporting and LLM cost log
+
+- **Weekly report.** Every Monday at 08:00 the ingest emails you the aggregate counts from
+  `data/summary.json`. The recipient is the connected Gmail account.
+- **LLM cost log.** Each fallback call writes one row to the `LLM Log` Airtable table:
+  `message_id`, `logged_at`, `prompt_tokens`, `completion_tokens`, `total_tokens`,
+  `finish_reason`. Tokens are logged rather than money because the router chooses the model.
+
+## Capstone concepts
+
+| Concept | Where it lives |
+|---|---|
+| Database | Airtable (hosted): `airtableNode` in `scripts/build-n8n.mjs`; read by `scripts/build.mjs` |
+| Background / cron jobs | Gmail poll, backlog check and weekly report in `scripts/build-n8n.mjs`; `.github/workflows/deploy.yml`, `health.yml` |
+| Reporting (email) | `reportNodes` in `scripts/build-n8n.mjs` |
+| LLM integration | `n8n/llm-fallback.js` (validation); `Write LLM Log` in `scripts/build-n8n.mjs` (cost log) |
+| Test suite (swap) | `scripts/verify.mjs`, `scripts/test-*.mjs` |
+| Deployment (swap) | Vercel, via `.github/workflows/deploy.yml` |
+
+Why the swaps: API endpoints did not fit because the system is event-driven and no client calls
+it. Authentication did not fit because it is single-user and the public page holds only aggregates.
+
+## 5-minute demo (no accounts or secrets)
+
+1. Clone the repo. Node 20+ is the only requirement.
+2. Run `FEED_FIXTURE=./sample-feed.json node scripts/build.mjs`, which uses the de-identified demo data.
+3. Open `dist/index.html`: stage-flow Sankey, conversion rates, status mix, monthly volume.
+4. Run `node scripts/verify.mjs`: it ends with "All checks passed".
+5. Read `scripts/test-llm-fallback.mjs` to see how bad model replies are rejected.
+
 ## Privacy
 
 The privacy boundary is the build, not the base. `Feed` stores `Company`, `Job Role` and
@@ -126,7 +156,8 @@ Full setup, including the Gmail label scheme and the n8n import, is in [DEPLOY.m
 
 ### 1. Create the Airtable base
 
-Create a base with three tables: `Feed` (your tracker), `Inbox`, and `Needs Review`. The
+Create a base with four tables: `Feed` (your tracker), `Inbox`, `Needs Review`, and `LLM Log`
+(fields in [Reporting and LLM cost log](#reporting-and-llm-cost-log)). The
 dashboard reads these nine `Feed` fields, named exactly:
 
 | Field | Type |

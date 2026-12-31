@@ -3,6 +3,7 @@
 dist/
 
 node_modules/
+.env*
 .DS_Store
 *.log
 
@@ -17,3 +18,7 @@ feed-*.json
 # VERCEL_ORG_ID/VERCEL_PROJECT_ID as env vars instead — but ignore it in case
 # anyone links the project locally to use the CLI by hand.
 .vercel
+
+# Local tool state. .claude/ also holds triage exports of real job data.
+.claude/
+.idea/
